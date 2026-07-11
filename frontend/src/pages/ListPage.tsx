@@ -49,7 +49,11 @@ export default function ListPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header />
+      <div className="border-b border-gray-200 bg-white">
+        <div className="mx-auto max-w-6xl px-3 py-2">
+          <Header />
+        </div>
+      </div>
 
       <FilterBar
         search={search}
@@ -69,7 +73,7 @@ export default function ListPage() {
 
       <div className="mx-auto max-w-6xl px-6 py-6">
         {isLoading && (<>
-        <Skeleton className="mb-4 h-4 w-32" />
+          <Skeleton className="mb-4 h-4 w-32" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <RestaurantCardSkeleton key={i} />

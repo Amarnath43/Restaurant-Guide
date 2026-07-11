@@ -6,17 +6,10 @@ import { Button } from '@/components/ui/button';
 import { PhotoGallery } from '@/components/detail-page/PhotoGallery';
 import { RestaurantMap } from '@/components/shared/RestaurantMap';
 import { useRestaurant } from '@/hooks/useRestaurant';
-import logo from '@/assets/logo.png';
+import { Header } from '@/components/shared/Header';
 import { Footer } from '@/components/shared/Footer';
 import { isToday } from '@/utils/timezone';
-
-const PRICE_LEVEL_MAP: Record<string, number> = {
-  PRICE_LEVEL_FREE: 0,
-  PRICE_LEVEL_INEXPENSIVE: 1,
-  PRICE_LEVEL_MODERATE: 2,
-  PRICE_LEVEL_EXPENSIVE: 3,
-  PRICE_LEVEL_VERY_EXPENSIVE: 4,
-};
+import { PRICE_LEVEL_MAP } from '@/utils/price_level';
 
 export default function DetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -52,12 +45,7 @@ export default function DetailPage() {
             <ArrowLeft size={16} />
             Back to guide
           </Button>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center rounded-lg">
-              <img src={logo} alt="TasteTrial" className="h-12 w-12" />
-            </div>
-            <span className="text-md font-semibold text-gray-900">TasteTrial</span>
-          </div>
+          <Header/>
         </div>
       </div>
 

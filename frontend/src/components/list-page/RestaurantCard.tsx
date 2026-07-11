@@ -1,21 +1,23 @@
 import { Star, ImageOff } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { CUISINES } from './FilterBar';
 import type { RestaurantSummary } from '@/types/restaurant';
 import { getPhotoUrl } from '@/utils/photos';
+import { PRICE_LEVEL_MAP } from '@/utils/price_level';
 
-const PRICE_LEVEL_MAP: Record<string, number> = {
-  PRICE_LEVEL_FREE: 0,
-  PRICE_LEVEL_INEXPENSIVE: 1,
-  PRICE_LEVEL_MODERATE: 2,
-  PRICE_LEVEL_EXPENSIVE: 3,
-  PRICE_LEVEL_VERY_EXPENSIVE: 4,
+const CUISINE_LABELS: Record<string, string> = {
+  indian_restaurant: 'Indian',
+  italian_restaurant: 'Italian',
+  chinese_restaurant: 'Chinese',
+  japanese_restaurant: 'Japanese',
+  mexican_restaurant: 'Mexican',
+  cafe: 'Café',
+  bar: 'Bar',
 };
 
 function formatCuisineType(type: string | null): string {
   if (!type) return 'Restaurant';
-  return CUISINES[type] ?? type.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  return CUISINE_LABELS[type] ?? type.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 interface RestaurantCardProps {
