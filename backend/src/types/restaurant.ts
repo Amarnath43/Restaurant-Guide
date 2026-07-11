@@ -13,7 +13,7 @@ export interface RestaurantSummary {
   };
   // Raw Google resource name, e.g. "places/{placeId}/photos/{photoId}" —
   // NOT a fetchable URL. The frontend builds the <img> src itself:
-  //   `https://places.googleapis.com/v1/${photoRef}/media?maxWidthPx=400&key=${VITE_GOOGLE_PHOTOS_KEY}`
+  //   `https://places.googleapis.com/v1/${photoRef}/media?maxWidthPx=400&key=${VITE_GOOGLE_PHOTO_API_KEY}`
   // using a separate, HTTP-referrer-restricted browser API key (never the
   // backend's server-side key). No backend proxy route for this by design.
   photoRef: string | null;

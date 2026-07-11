@@ -10,22 +10,8 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { LocationOption } from '@/types/restaurant';
-
-export const CUISINES: Record<string, string> = {
-  indian: 'Indian',
-  italian: 'Italian',
-  chinese: 'Chinese',
-  japanese: 'Japanese',
-  mexican: 'Mexican',
-  cafe: 'Café',
-  bar: 'Bar',
-};
-
-export const RATING_OPTIONS = [
-  { value: '4.5', label: '4.5 +' },
-  { value: '4', label: '4.0 +' },
-  { value: '3', label: '3.0 +' },
-];
+import { CUISINE_FILTER_OPTIONS } from '@/constants/cuisines';
+import { RATING_OPTIONS } from '@/constants/ratings';
 
 interface FilterBarProps {
   search: string;
@@ -82,7 +68,7 @@ export function FilterBar({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="">All cuisines</SelectItem>
-                {Object.entries(CUISINES).map(([value, label]) => (
+                {Object.entries(CUISINE_FILTER_OPTIONS).map(([value, label]) => (
                   <SelectItem key={value} value={value} className="capitalize">
                     {label}
                   </SelectItem>
