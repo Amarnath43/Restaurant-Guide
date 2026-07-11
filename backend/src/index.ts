@@ -27,7 +27,7 @@ async function start() {
       max: 100,
       timeWindow: '1 minute',
     });
-
+    await app.register(import('@fastify/helmet'));
 
     await app.register(restaurantsRoutes);
     await app.register(locationsRoutes);

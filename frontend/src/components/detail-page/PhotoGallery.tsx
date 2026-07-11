@@ -7,6 +7,7 @@ import {
   CarouselNext,
 } from '@/components/ui/carousel';
 import { getPhotoUrl } from '@/utils/photos';
+import { PHOTO_WIDTH } from '@/utils/photos';
 
 interface PhotoGalleryProps {
   photoRefs: string[];
@@ -32,7 +33,7 @@ export function PhotoGallery({ photoRefs, altText }: PhotoGalleryProps) {
           <CarouselItem key={ref} className="basis-[82%] pl-3 md:basis-[380px] lg:basis-[420px]">
             <div className="h-72 overflow-hidden rounded-2xl md:h-96">
               <img
-                src={getPhotoUrl(ref, 1000)}
+                src={getPhotoUrl(ref, PHOTO_WIDTH.GALLERY)}
                 alt={i === 0 ? altText : ''}
                 className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
               />

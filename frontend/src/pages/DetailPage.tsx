@@ -16,7 +16,7 @@ export default function DetailPage() {
   const navigate = useNavigate();
   const { data: restaurant, isLoading, isError } = useRestaurant(id);
 
- if (isLoading) {
+  if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50">
         <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
@@ -45,7 +45,7 @@ export default function DetailPage() {
             <ArrowLeft size={16} />
             Back to guide
           </Button>
-          <Header/>
+          <Header />
         </div>
       </div>
 
@@ -115,6 +115,9 @@ export default function DetailPage() {
                 <div className="space-y-1">
                   {restaurant.weekdayDescriptions.map((desc) => {
                     const sepIndex = desc.indexOf(': ');
+                    if (sepIndex === -1) {
+                      return <div key={desc} className="text-sm text-gray-500">{desc}</div>;
+                    }
                     const day = desc.slice(0, sepIndex);
                     const time = desc.slice(sepIndex + 2);
                     const today = isToday(day, restaurant.timezone);
@@ -151,7 +154,7 @@ export default function DetailPage() {
           </Card>
         </div>
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

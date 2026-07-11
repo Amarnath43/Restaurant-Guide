@@ -9,6 +9,7 @@ import { useLocations } from '@/hooks/useLocations';
 import { Footer } from '@/components/shared/Footer';
 import { RestaurantCardSkeleton } from '@/components/list-page/RestaurantCardSkeleton';
 import { Skeleton } from '@/components/ui/skeleton';
+import { AlertCircle } from 'lucide-react';
 
 const DEFAULT_LOCATION = 'stockholm';
 
@@ -35,7 +36,7 @@ export default function ListPage() {
     });
   }
 
-  const { data: locations = [] } = useLocations();
+  const { data: locations = [], isError: isLocationsError } = useLocations();
   const { data: restaurants = [], isLoading, isError } = useRestaurants({ location, cuisine });
 
   const filtered = useMemo(() => {
@@ -70,13 +71,21 @@ export default function ListPage() {
         view={view}
         onViewChange={(v) => updateParam('view', v)}
       />
+      {isLocationsError && (
+        <div className="mx-auto max-w-6xl px-6 pt-3">
+          <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <AlertCircle size={14} className="shrink-0" />
+            Couldn't load city list — showing default only.
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto max-w-6xl px-6 py-6">
         {isLoading && (<>
           <Skeleton className="mb-4 h-4 w-32" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <RestaurantCardSkeleton key={i} />
+              <RestaurantCardSkeleton key={`skeleton-${i}`} />
             ))}
           </div>
         </>)}

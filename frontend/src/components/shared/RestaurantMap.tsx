@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Map, Marker, InfoWindow } from '@vis.gl/react-google-maps';
 import type { RestaurantSummary } from '@/types/restaurant';
 
-const DEFAULT_CENTER = { lat: 59.3293, lng: 18.0686 }; // Stockholm fallback
 
 interface RestaurantMapProps {
   restaurants: RestaurantSummary[];
@@ -37,7 +36,7 @@ export function RestaurantMap({ restaurants, height = 480, onSelect }: Restauran
   return (
     <div className="overflow-hidden rounded-lg border border-gray-200" style={{ height }}>
       <Map
-        defaultCenter={center ?? DEFAULT_CENTER}
+        defaultCenter={center}
         defaultZoom={restaurants.length === 1 ? 15 : 13}
         gestureHandling="greedy"
         disableDefaultUI={false}

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import type { RestaurantSummary } from '@/types/restaurant';
 import { getPhotoUrl } from '@/utils/photos';
 import { PRICE_LEVEL_MAP } from '@/utils/price_level';
+import {PHOTO_WIDTH} from '@/utils/photos';
 
 const CUISINE_LABELS: Record<string, string> = {
   indian_restaurant: 'Indian',
@@ -35,7 +36,7 @@ export function RestaurantCard({ restaurant, onClick }: RestaurantCardProps) {
 >
   <div className="flex h-44 w-full items-center justify-center overflow-hidden bg-gray-100 text-gray-300">
     {restaurant.photoRef ? (
-      <img src={getPhotoUrl(restaurant.photoRef, 400)} alt={restaurant.name} className="h-full w-full object-cover" />
+      <img src={getPhotoUrl(restaurant.photoRef, PHOTO_WIDTH.CARD)} alt={restaurant.name} className="h-full w-full object-cover" />
     ) : (
       <ImageOff size={24} />
     )}

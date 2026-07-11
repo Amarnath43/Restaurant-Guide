@@ -54,8 +54,9 @@ function mapToDetail(place: GooglePlaceRaw): RestaurantDetail {
 
 /**
  * Fetches up to 20 restaurants near a location using Nearby Search (New).
- * Location and cuisine are the only server-side filters — see note in
- * routes/restaurants.ts for why rating/openNow are handled client-side.
+ * Location and cuisine are native Nearby Search params (locationRestriction,
+ * includedTypes). Rating and openNow aren't supported as Nearby Search
+ * filters, so they're applied client-side in ListPage's useMemo instead.
  */
 export async function getRestaurants(filters: {
   location?: string | undefined;
