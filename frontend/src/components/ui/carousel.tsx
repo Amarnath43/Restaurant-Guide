@@ -98,6 +98,7 @@ function Carousel({
     api.on("select", onSelect)
 
     return () => {
+      api.on("reInit", onSelect)
       api?.off("select", onSelect)
     }
   }, [api, onSelect])

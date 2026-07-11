@@ -10,7 +10,7 @@ import { Footer } from '@/components/shared/Footer';
 import { RestaurantCardSkeleton } from '@/components/list-page/RestaurantCardSkeleton';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const DEFAULT_LOCATION = 'Stockholm';
+const DEFAULT_LOCATION = 'stockholm';
 
 export default function ListPage() {
   const navigate = useNavigate();

@@ -15,14 +15,20 @@ export async function listRestaurants(
   const { location, cuisine } = request.query;
 
   if (location && !isValidLocationKey(location)) {
-  return reply.status(400).send({ error: `Unknown location: ${location}` });
-}
-
+    return reply.status(400).send({ error: `Unknown location: ${location}` });
+  }
 
   try {
     const restaurants = await getRestaurants({ location, cuisine });
     return restaurants;
   } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      const status = error.response.status;
+      if (status >= 400 && status < 500) {
+        request.log.error(error);
+        return reply.status(400).send({ error: 'Invalid request to Google Places' });
+      }
+    }
     request.log.error(error);
     return reply.status(502).send({ error: 'Failed to fetch restaurants from Google Places' });
   }
@@ -38,12 +44,17 @@ export async function getRestaurant(
     const restaurant = await getRestaurantById(id);
     return restaurant;
   } catch (error) {
-    request.log.error(error);
-
-    if (axios.isAxiosError(error) && error.response?.status === 404) {
-      return reply.status(404).send({ error: 'Restaurant not found' });
+    if (axios.isAxiosError(error) && error.response) {
+      const status = error.response.status;
+      if (status === 404) {
+        return reply.status(404).send({ error: 'Restaurant not found' });
+      }
+      if (status >= 400 && status < 500) {
+        request.log.error(error);
+        return reply.status(400).send({ error: 'Invalid request to Google Places' });
+      }
     }
-     return reply.status(502).send({ error: 'Failed to fetch restaurant details from Google Places' });
-
-}
+    request.log.error(error);
+    return reply.status(502).send({ error: 'Failed to fetch restaurant details from Google Places' });
+  }
 }

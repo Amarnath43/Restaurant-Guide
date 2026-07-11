@@ -6,5 +6,6 @@ export function useRestaurants(filters: { location?: string; cuisine?: string })
     queryKey: ['restaurants', filters.location, filters.cuisine],
     queryFn: () => fetchRestaurants(filters),
     enabled: Boolean(filters.location), // don't fetch until a location is actually set
+    staleTime: 60_000, 
   });
 }

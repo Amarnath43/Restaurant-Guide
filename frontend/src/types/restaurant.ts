@@ -19,6 +19,7 @@ export interface RestaurantDetail extends RestaurantSummary {
   website: string | null;
   weekdayDescriptions: string[];
   photoRefs: string[];
+  timezone: string;
 }
 
 export interface LocationOption {

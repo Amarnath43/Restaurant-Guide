@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/button';
 import { PhotoGallery } from '@/components/detail-page/PhotoGallery';
 import { RestaurantMap } from '@/components/shared/RestaurantMap';
 import { useRestaurant } from '@/hooks/useRestaurant';
-import { getTimezoneForCoords, isToday } from '@/utils/timezone';
 import logo from '@/assets/logo.png';
 import { Footer } from '@/components/shared/Footer';
+import { isToday } from '@/utils/timezone';
 
 const PRICE_LEVEL_MAP: Record<string, number> = {
   PRICE_LEVEL_FREE: 0,
@@ -43,7 +43,6 @@ export default function DetailPage() {
   }
 
   const priceLevel = restaurant.priceLevel ? PRICE_LEVEL_MAP[restaurant.priceLevel] : null;
-  const timezone = getTimezoneForCoords(restaurant.location.lat, restaurant.location.lng);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -130,7 +129,7 @@ export default function DetailPage() {
                     const sepIndex = desc.indexOf(': ');
                     const day = desc.slice(0, sepIndex);
                     const time = desc.slice(sepIndex + 2);
-                    const today = isToday(day, timezone);
+                    const today = isToday(day, restaurant.timezone);
                     return (
                       <div
                         key={day}

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getLocationCenter } from '../constants/location.js';
+import { getLocationCenter, getTimezoneForCoords } from '../constants/location.js';
 import { getCuisineType } from '../constants/cusineTypes.js';
 import { NEARBY_SEARCH_FIELD_MASK, PLACE_DETAILS_FIELD_MASK } from '../constants/fieldMasks.js';
 import type {
@@ -39,12 +39,16 @@ function mapToSummary(place: GooglePlaceRaw): RestaurantSummary {
 }
 
 function mapToDetail(place: GooglePlaceRaw): RestaurantDetail {
+  const lat = place.location?.latitude ?? 0;
+  const lng = place.location?.longitude ?? 0;
+
   return {
     ...mapToSummary(place),
     phoneNumber: place.internationalPhoneNumber ?? null,
     website: place.websiteUri ?? null,
     weekdayDescriptions: place.currentOpeningHours?.weekdayDescriptions ?? [],
-     photoRefs: place.photos?.map((p) => p.name) ?? [],
+    photoRefs: place.photos?.map((p) => p.name) ?? [],
+    timezone: getTimezoneForCoords(lat, lng),
   };
 }
 
@@ -88,7 +92,7 @@ export async function getRestaurants(filters: {
  * Fetches full details for a single restaurant using its Google place_id.
  */
 export async function getRestaurantById(placeId: string): Promise<RestaurantDetail> {
-  const response = await axios.get<GooglePlaceRaw>(`${PLACES_API_BASE}/${placeId}`, {
+  const response = await axios.get<GooglePlaceRaw>(`${PLACES_API_BASE}/${encodeURIComponent(placeId)}`, {
     headers: {
       'X-Goog-Api-Key': getApiKey(),
       'X-Goog-FieldMask': PLACE_DETAILS_FIELD_MASK,
