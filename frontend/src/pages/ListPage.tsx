@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Header } from '@/components/shared/Header';
 import { FilterBar } from '@/components/list-page/FilterBar';
@@ -47,6 +47,10 @@ export default function ListPage() {
       return true;
     });
   }, [restaurants, rating, openNow, search]);
+
+  useEffect(() => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}, [location, cuisine, rating, openNow]);
 
   return (
     <div className="min-h-screen bg-gray-50">
