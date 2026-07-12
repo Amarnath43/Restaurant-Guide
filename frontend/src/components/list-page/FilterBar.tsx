@@ -45,12 +45,12 @@ export function FilterBar({
   onViewChange,
 }: FilterBarProps) {
   return (
-    <div className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
+    <div className="border-b border-gray-200 bg-white/95 backdrop-blur-sm sm:sticky sm:top-0 sm:z-10">
       <div className="mx-auto max-w-6xl px-6 py-3 sm:py-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
           <div className="flex flex-col gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:!flex-row">
             {/* Row 1 on mobile: Search + Location */}
-            <div className="grid grid-cols-[1.4fr_1fr] gap-2">
+            <div className="grid grid-cols-[1.4fr_1fr] gap-2 sm:contents">
               <div className="relative">
                 <Search
                   size={13}
@@ -79,7 +79,7 @@ export function FilterBar({
             </div>
 
             {/* Row 2 on mobile: Cuisine + Rating + Open Now */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:contents">
               <Select value={cuisine} onValueChange={(value) => onCuisineChange(value ?? '')}>
                 <SelectTrigger className="h-8 w-full py-1! px-2! text-xs! capitalize sm:h-9 sm:w-40 sm:py-2! sm:px-2.5! sm:text-sm!">
                   <SelectValue placeholder="All cuisines" />
@@ -110,7 +110,7 @@ export function FilterBar({
                 </SelectContent>
               </Select>
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <Switch
                   checked={openNow}
                   onCheckedChange={onOpenNowChange}
@@ -121,18 +121,21 @@ export function FilterBar({
             </div>
           </div>
 
-          <Tabs value={view} onValueChange={(v) => onViewChange(v as 'list' | 'map')}>
-            <TabsList className="h-8 sm:h-9">
-              <TabsTrigger value="list" className="gap-1.5 text-xs sm:text-sm">
-                <ListIcon size={13} className="sm:size-[14px]" />
-                List
-              </TabsTrigger>
-              <TabsTrigger value="map" className="gap-1.5 text-xs sm:text-sm">
-                <MapIcon size={13} className="sm:size-[14px]" />
-                Map
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+          {/* Desktop-only toggle, back inside the sticky bar */}
+          <div className="hidden sm:block">
+            <Tabs value={view} onValueChange={(v) => onViewChange(v as 'list' | 'map')}>
+              <TabsList>
+                <TabsTrigger value="list" className="gap-1.5">
+                  <ListIcon size={14} />
+                  List
+                </TabsTrigger>
+                <TabsTrigger value="map" className="gap-1.5">
+                  <MapIcon size={14} />
+                  Map
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
         </div>
       </div>
     </div>
