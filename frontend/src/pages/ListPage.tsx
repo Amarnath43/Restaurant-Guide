@@ -89,12 +89,9 @@ export default function ListPage() {
 
         {!isLoading && !isError && (
           <>
-            <div className="mb-4 flex items-center justify-between">
-              <p className="text-sm text-gray-500">
-                {filtered.length} {filtered.length === 1 ? 'restaurant' : 'restaurants'} found
-              </p>
-
-            </div>
+            <p className="mb-4 text-sm text-gray-500">
+              {filtered.length} {filtered.length === 1 ? 'restaurant' : 'restaurants'} found
+            </p>
 
             {view === 'list' ? (
               <RestaurantList restaurants={filtered} onSelect={(id) => navigate(`/restaurants/${id}`)} />
