@@ -164,13 +164,6 @@ would be `mapToSummary`/`mapToDetail` (response mapping) and the client-side
 filter logic in `ListPage` — both pure, cheap-to-test functions with no side
 effects.
 
-**Header markup duplication between `ListPage` and `DetailPage`.** Both pages
-render the same logo/wordmark, but with different surrounding
-padding/border/background needs (a full top bar vs. a sticky bar with a back
-button). An attempt to fully unify this into one parameterized component
-introduced layout regressions without a proportionate benefit; kept as two
-small, independently-maintained blocks of near-identical JSX rather than risk
-further breakage this close to submission.
 
 ---
 
